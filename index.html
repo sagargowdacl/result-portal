@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UUCMS Login</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function generateCaptcha(){
+let cap=Math.floor(10000 + Math.random()*90000)
+document.getElementById("captchaText").innerHTML=cap
+}
+
+function login(){
+
+let user=document.getElementById("user").value
+let capInput=document.getElementById("capInput").value
+let capText=document.getElementById("captchaText").innerHTML
+
+if(user=="Neha TJ" && capInput==capText){
+window.location="dashboard.html"
+}else{
+alert("Invalid Username or Captcha")
+}
+
+}
+
+window.onload=generateCaptcha
+
+</script>
+
+</head>
+
+<body>
+
+<div class="topbar">
+<h2>UUCMS - Unified University & College Management System</h2>
+</div>
+
+<div class="login-card">
+
+<h3>Student Login</h3>
+
+<input type="text" id="user" placeholder="Enter Username">
+
+<input type="password" placeholder="Enter Password">
+
+<div class="captcha">
+<span id="captchaText"></span>
+<button onclick="generateCaptcha()">↻</button>
+</div>
+
+<input type="text" id="capInput" placeholder="Enter Captcha">
+
+<button onclick="login()">Log In</button>
+
+</div>
+
+</body>
+</html>

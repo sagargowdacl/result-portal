@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Check Result</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function checkResult(){
+
+let roll=document.getElementById("roll").value
+
+if(roll=="U01BH25M0032"){
+window.location="result.html"
+}
+else{
+alert("Register Number not found")
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="result-box">
+
+<h2>Check Exam Result</h2>
+
+<input type="text" id="roll" placeholder="Enter Register Number">
+
+<br><br>
+
+<button onclick="checkResult()">View Result</button>
+
+</div>
+
+</body>
+</html>
